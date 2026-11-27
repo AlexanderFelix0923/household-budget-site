@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthside Budget — the Alvarez household money, in one place</title>
+<meta name="description" content="A working household budget site: monthly overview, transactions, category budgets, savings goals, bills and a monthly report. Runs entirely from its own files.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <div>
+        <h1>Hearthside Budget</h1>
+        <p id="household-name">The Alvarez Household</p>
+      </div>
+    </div>
+    <div class="month-switch" aria-label="Choose month">
+      <button type="button" data-action="prev-month" aria-label="Previous month">‹</button>
+      <span id="month-label">November 2026</span>
+      <button type="button" data-action="next-month" aria-label="Next month">›</button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#/" data-route="overview">Overview</a>
+    <a href="#/transactions" data-route="transactions">Transactions</a>
+    <a href="#/budgets" data-route="budgets">Budgets</a>
+    <a href="#/goals" data-route="goals">Goals</a>
+    <a href="#/bills" data-route="bills">Bills</a>
+    <a href="#/report" data-route="report">Report</a>
+  </nav>
+</header>
+
+<main id="view" class="view"></main>
+
+<footer class="site-foot">
+  <p>Hearthside Budget is a working demo household: every figure on these pages is computed live from the transaction list, and edits are kept only in this browser (local storage). No account, no network, no tracking.</p>
+  <button type="button" class="ghost" data-action="reset-data">Reset demo data</button>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

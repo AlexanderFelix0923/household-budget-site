@@ -1,0 +1,191 @@
+/* Hearthside Budget — warm paper, deep teal, amber accents. System fonts only. */
+
+:root {
+  --paper: #faf6ef;
+  --card: #ffffff;
+  --ink: #292524;
+  --muted: #78716c;
+  --line: #e7ded0;
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --amber: #d97706;
+  --red: #b91c1c;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+
+/* header */
+.site-head { background: var(--teal-dark); color: #f0fdfa; }
+.head-inner {
+  max-width: 1080px; margin: 0 auto; padding: 18px 20px 6px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--amber);
+  display: grid; place-items: center; font-family: Georgia, serif; font-size: 24px; color: #fff7ed;
+}
+.brand h1 { margin: 0; font-size: 24px; }
+.brand p { margin: 0; color: #99f6e4; font-size: 13px; }
+.month-switch { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.month-switch button {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid #5eead4;
+  background: transparent; color: #f0fdfa; font-size: 18px; cursor: pointer;
+}
+.nav {
+  max-width: 1080px; margin: 0 auto; padding: 8px 20px 14px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.nav a {
+  color: #ccfbf1; text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 14px;
+}
+.nav a:hover { background: rgba(255,255,255,.12); }
+.nav a.active { background: #f0fdfa; color: var(--teal-dark); font-weight: 700; }
+
+/* layout */
+.view { max-width: 1080px; margin: 0 auto; padding: 22px 20px 10px; }
+.page-title { margin: 4px 0 6px; font-size: 28px; }
+.lede { color: var(--muted); max-width: 65ch; margin: 0 0 16px; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; margin: 0 0 18px;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.panel-head h3 { margin: 0 0 8px; }
+.panel-head a { color: var(--teal); font-size: 14px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.chart { width: 100%; height: auto; }
+
+/* summary cards */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px;
+}
+.card h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-family: inherit; }
+.big { font-size: 26px; font-weight: 700; margin: 4px 0; }
+.big.in, .in { color: var(--teal); }
+.big.out, .out { color: var(--amber); }
+.sub { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* progress bars */
+.progress { height: 10px; background: #f0e9db; border-radius: 999px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+.progress.warn span { background: var(--amber); }
+.progress.over span { background: var(--red); }
+.watch-row { margin: 12px 0; }
+.watch-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; gap: 10px; }
+.legend { font-size: 13px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 10px; vertical-align: middle; }
+.dot.teal { background: var(--teal); }
+.dot.amber { background: var(--amber); }
+
+/* transactions */
+.tx-list { list-style: none; margin: 0; padding: 0; }
+.tx-list li {
+  display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line);
+}
+.tx-list li:last-child { border-bottom: none; }
+.tx-date { width: 52px; color: var(--muted); font-size: 13px; flex-shrink: 0; }
+.tx-payee { flex: 1; min-width: 0; }
+.tx-payee small { display: block; color: var(--muted); font-size: 12px; }
+.tx-amt { font-weight: 700; white-space: nowrap; }
+.tx-actions { display: flex; gap: 6px; }
+
+/* bills */
+.bill-row { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.bill-row:last-child { border-bottom: none; }
+.bill-row span:first-child { flex: 1; }
+.bill-item {
+  display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.bill-item:last-child { border-bottom: none; }
+.bill-item > div { flex: 1; }
+.bill-item p { margin: 2px 0 0; font-size: 13px; }
+.bill-item.is-paid { opacity: .62; }
+.bill-amt { font-weight: 700; }
+
+/* budgets */
+.budget-row { display: flex; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.budget-row:last-of-type { border-bottom: none; }
+.budget-main { flex: 1; }
+.limit-form { display: flex; gap: 8px; align-items: end; }
+.limit-form input { width: 96px; }
+.budget-total {
+  display: flex; justify-content: space-between; padding-top: 12px; margin-top: 4px;
+  border-top: 2px solid var(--line); font-size: 15px;
+}
+.over-text { color: var(--red); font-weight: 600; }
+
+/* goals */
+.goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+.goal h3 { margin-top: 0; }
+.contrib-form { display: flex; gap: 8px; margin: 12px 0 8px; flex-wrap: wrap; }
+.contrib-form input[type="number"] { width: 96px; }
+.contrib-form input[type="text"] { flex: 1; min-width: 110px; }
+.contrib-list { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.goal-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.goal-form label { flex: 1; min-width: 150px; }
+
+/* forms */
+label { display: block; font-size: 13px; color: var(--muted); }
+input, select {
+  width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 9px; font: inherit; color: var(--ink); background: #fff;
+}
+button {
+  padding: 8px 16px; border: none; border-radius: 9px; background: var(--teal);
+  color: #fff; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+button:hover { background: var(--teal-dark); }
+button.ghost { background: transparent; color: var(--teal); border: 1px solid var(--teal); }
+button.ghost:hover { background: #f0fdfa; }
+button.small { padding: 4px 10px; font-size: 13px; }
+button.danger { color: var(--red); border-color: var(--red); }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.form-grid .wide { grid-column: span 2; }
+.form-actions { margin-top: 12px; display: flex; gap: 8px; }
+.tx-form h3 { margin-top: 0; }
+.filter-bar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 8px; }
+.filter-bar label { flex: 0 1 150px; }
+.filter-bar label.grow { flex: 1 1 180px; }
+
+/* report */
+.stat-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.stat-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.stat-list li:last-child { border-bottom: none; }
+.legend-list { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; }
+.legend-list li { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 14px; }
+.legend-list strong { margin-left: auto; }
+.legend-list .dot { margin: 0; }
+
+/* footer */
+.site-foot {
+  max-width: 1080px; margin: 6px auto 30px; padding: 16px 20px; color: var(--muted);
+  font-size: 13px; display: flex; gap: 16px; align-items: start; justify-content: space-between;
+}
+.site-foot p { margin: 0; max-width: 75ch; }
+
+/* phone layout */
+@media (max-width: 760px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .cols, .goal-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .budget-row { flex-direction: column; align-items: stretch; }
+  .brand h1 { font-size: 20px; }
+  .page-title { font-size: 23px; }
+  .tx-list li { flex-wrap: wrap; }
+  .site-foot { flex-direction: column; }
+}
